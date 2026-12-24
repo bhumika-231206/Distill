@@ -74,6 +74,23 @@ def test_commit_message_format(s, ok):
         ("```ts\nimport { test } from 'vitest';\ntest('adds', () => { expect(1 + 1).toBe(2) })\n```", True),
         ("```tsx\ndescribe('add', () => {})\n```", True),
         ("```jsx\nit('adds', () => {})\n```", True),
+        (
+            (
+                "```tsx\nconst Note = () => <p>Don't close this tab</p>\n\n"
+                "test('shows the note', () => {\n"
+                "  render(<Note />)\n"
+                "  expect(screen.getByText(/close this tab/)).toBeVisible()\n"
+                "})\n```"
+            ),
+            True,
+        ),
+        (
+            '```jsx\nconst Note = () => <p>Say "hello</p>\n\ntest("shows the note", () => {})\n```',
+            True,
+        ),
+        ("```js\nconst example = `Example:\ntest('hidden', () => {})\n`\n```", False),
+        ("```js\nconst example = 'Example:\\\ntest(\"hidden\", () => {})'\n```", False),
+        ("```js\r\nconst example = 'Example:\\\r\ntest(\"hidden\", () => {})'\r\n```", False),
         ("```javascript\ntest('adds', () => { expect(1 + 2).toBe(3) })\n```", True),
         ("```typescript\nit('adds', () => { expect(1 + 2).toBe(3) })\n```", True),
         ("```js\ntest.each([[1, 2, 3]])('adds %i and %i', (a, b, total) => {})\n```", True),

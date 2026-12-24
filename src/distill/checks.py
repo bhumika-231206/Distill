@@ -12,8 +12,10 @@ JS_FENCE = re.compile(
     re.MULTILINE | re.DOTALL,
 )
 # Skip comments and quoted examples before looking for a standalone Jest/Vitest call.
+# Only template literals can span unescaped line endings.
 JS_NON_CODE = re.compile(
-    r"""//[^\n]*|/\*.*?(?:\*/|\Z)|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`""", re.DOTALL
+    r"""//[^\n]*|/\*.*?(?:\*/|\Z)|"(?:\\(?:\r\n|.)|[^"\\\r\n])*"|'(?:\\(?:\r\n|.)|[^'\\\r\n])*'|`(?:\\.|[^`\\])*`""",
+    re.DOTALL,
 )
 JS_TEST_CALL = re.compile(
     r"(?:^|[;{])[ \t]*(?:(?:test|describe|it)\.each|(?:it|test)\.only|test|it|describe)\s*\(", re.MULTILINE
